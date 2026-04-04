@@ -2,37 +2,38 @@
 
 namespace App\Exceptions;
 
-use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
 use Throwable;
 
 class Handler extends ExceptionHandler
 {
+    /**
+     * A list of the exception types that are not reported.
+     *
+     * @var array<int, class-string<Throwable>>
+     */
     protected $dontReport = [
         //
     ];
 
+    /**
+     * A list of the inputs that are never flashed for validation exceptions.
+     *
+     * @var array<int, string>
+     */
     protected $dontFlash = [
+        'current_password',
         'password',
         'password_confirmation',
     ];
 
-    public function report(Throwable $exception)
+    /**
+     * Register the exception handling callbacks for the application.
+     */
+    public function register(): void
     {
-        parent::report($exception);
-    }
-
-    protected function unauthenticated($request, AuthenticationException $exception)
-    {
-        // Get the login type from the request.
-        $loginType = request()->query->all()['type'] ?? 'admin';
-        session()->put('login_type', $loginType);
-
-        return parent::unauthenticated($request, $exception);
-    }
-
-    public function render($request, Throwable $exception)
-    {
-        return parent::render($request, $exception);
+        $this->reportable(function (Throwable $e): void {
+            //
+        });
     }
 }

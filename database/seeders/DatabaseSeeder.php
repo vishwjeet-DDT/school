@@ -2,22 +2,17 @@
 
 namespace Database\Seeders;
 
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
-use Modules\Authentication\Database\Seeders\InstituteTableSeeder;
-use Modules\Authentication\Database\Seeders\PermissionSeeder;
-use Modules\Authentication\Database\Seeders\UtilitySeeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
      * Seed the application's database.
+     *
+     * @return void
      */
-    public function run(): void
-    {
-        $this->call([
-            InstituteTableSeeder::class,
-            PermissionSeeder::class,
-            UtilitySeeder::class,
-        ]);
+    public function run(){
+        //
     }
 }

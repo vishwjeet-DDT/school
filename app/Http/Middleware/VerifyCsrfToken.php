@@ -1,35 +1,18 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Middleware;
 
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken as Middleware;
 
-class VerifyCsrfToken extends Middleware
-{
-    /**
-     * Indicates whether the XSRF-TOKEN cookie should be set on the response.
-     *
-     * @var bool
-     */
-    protected $addHttpCookie = true;
-
+class VerifyCsrfToken extends Middleware {
     /**
      * The URIs that should be excluded from CSRF verification.
      *
-     * @var array
+     * @var array<int, string>
      */
     protected $except = [
-        '/pay-via-ajax',
-        '/success',
-        'payment/sslcommerz/*',
-        '/cancel',
-        '/fail',
-        '/ipn',
-        '/bkash/*',
-        '/paytabs-response',
-        '/customer/choose-shipping-address',
-        '/system_settings',
-        '/paytm*',
-        'payment/paytabs/callback*',
+        'webhook/*'
     ];
 }

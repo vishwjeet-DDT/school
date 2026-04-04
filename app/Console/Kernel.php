@@ -2,40 +2,23 @@
 
 namespace App\Console;
 
-use App\Console\Commands\ResetSystemData;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
 class Kernel extends ConsoleKernel
 {
     /**
-     * The Artisan commands provided by your application.
-     *
-     * @var array
-     */
-    protected $commands = [
-        // \App\Console\Commands\ProcessSmsLogs::class,
-        ResetSystemData::class,
-    ];
-
-    /**
      * Define the application's command schedule.
-     *
-     * @return void
      */
-    protected function schedule(Schedule $schedule)
+    protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('sms:process-logs')->everyMinute();
-        // $schedule->command('system:reset')->dailyAt('02:00');
-        $schedule->command('system:reset')->everyMinute();
+        // $schedule->command('inspire')->hourly();
     }
 
     /**
      * Register the commands for the application.
-     *
-     * @return void
      */
-    protected function commands()
+    protected function commands(): void
     {
         $this->load(__DIR__.'/Commands');
 
