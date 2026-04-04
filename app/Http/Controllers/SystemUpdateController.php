@@ -37,6 +37,7 @@ class SystemUpdateController extends Controller
             );
             return response()->json($response);
         }
+        dd($request->all());
         $validator = Validator::make($request->all(), [
             'purchase_code' => 'required|alpha_dash',
             'file' => 'required|file|mimes:zip',
@@ -52,6 +53,8 @@ class SystemUpdateController extends Controller
         try{
             $app_url = (string)url('/');
             $app_url = str_replace(['http://', 'https://'], '', $app_url);
+
+            dd($app_url);
 
             $curl = curl_init();
             curl_setopt_array($curl, array(
